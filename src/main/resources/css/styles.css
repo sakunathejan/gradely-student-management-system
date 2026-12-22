@@ -1,0 +1,235 @@
+
+/* GENERAL */
+.dashboard-root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #F4F6FA;
+}
+
+/* SIDEBAR */
+.sidebar {
+    -fx-background-color: #17233B;
+    -fx-padding: 30 18 22 18;
+    -fx-spacing: 38;
+}
+
+.brand-mark {
+    -fx-background-color: #BDF36A;
+    -fx-background-radius: 14;
+}
+
+.brand-mark-text {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #9BA9BD;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.nav-caption {
+    -fx-text-fill: #8290A6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 10;
+}
+
+/* NAVIGATION BUTTONS */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B8C2D3;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 15;
+    -fx-background-radius: 11;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #263650;
+    -fx-text-fill: white;
+}
+
+.nav-button.active {
+    -fx-background-color: #2B3A58;
+    -fx-text-fill: white;
+    -fx-border-color: #BDF36A;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 10;
+}
+
+/* SIDEBAR FOOTER */
+.sidebar-footer {
+    -fx-padding: 18 10 0 10;
+    -fx-border-color: #34425B transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-title {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.footer-description {
+    -fx-text-fill: #A3AEC0;
+    -fx-font-size: 11px;
+}
+
+.footer-version {
+    -fx-text-fill: #75839A;
+    -fx-font-size: 10px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    -fx-padding: 38 42 24 42;
+    -fx-background-color: #F4F6FA;
+}
+
+.page-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #7D8798;
+    -fx-font-size: 14px;
+}
+
+/* REFRESH BUTTON */
+.refresh-button {
+    -fx-background-color: #BDF36A;
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 18;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #A9E653;
+}
+
+/* SECTION HEADINGS */
+.section-caption {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.section-meta {
+    -fx-text-fill: #98A1B0;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* SUMMARY CARDS */
+.metric-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #E8ECF3;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(20,35,60,0.07), 14, 0, 0, 4);
+}
+
+.metric-title {
+    -fx-text-fill: #778398;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.metric-index {
+    -fx-background-color: #F1F4F8;
+    -fx-background-radius: 7;
+    -fx-text-fill: #778398;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 8;
+}
+
+.metric-value {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.metric-description {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 12px;
+}
+
+/* CARD ACCENTS */
+.students-card {
+    -fx-border-color: #DCE7FC;
+}
+
+.students-card .metric-index {
+    -fx-background-color: #EAF1FF;
+    -fx-text-fill: #4677CD;
+}
+
+.batches-card {
+    -fx-border-color: #E4DDFB;
+}
+
+.batches-card .metric-index {
+    -fx-background-color: #F0EBFF;
+    -fx-text-fill: #8265C7;
+}
+
+.open-batches-card {
+    -fx-border-color: #DCEFE5;
+}
+
+.open-batches-card .metric-index {
+    -fx-background-color: #E7F7ED;
+    -fx-text-fill: #3B9A69;
+}
+
+.missing-marks-card {
+    -fx-border-color: #F5E5D7;
+}
+
+.missing-marks-card .metric-index {
+    -fx-background-color: #FFF1E5;
+    -fx-text-fill: #D18A4D;
+}
+
+/* INFORMATION PANEL */
+.info-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 16;
+    -fx-padding: 25;
+}
+
+.info-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.info-description {
+    -fx-text-fill: #8490A1;
+    -fx-font-size: 13px;
+}
+
+/* FOOTER */
+.content-footer {
+    -fx-text-fill: #929BAA;
+    -fx-font-size: 11px;
+}

@@ -1,0 +1,638 @@
+
+/* =========================================================
+   GRADELY - STUDENT MANAGEMENT SYSTEM
+   Complete JavaFX Stylesheet
+   ========================================================= */
+
+
+/* =========================================================
+   01. GENERAL / DASHBOARD
+   ========================================================= */
+
+.dashboard-root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #F4F6FA;
+}
+
+
+/* =========================================================
+   02. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    -fx-background-color: #17233B;
+    -fx-padding: 30 18 22 18;
+    -fx-spacing: 38;
+}
+
+.brand-mark {
+    -fx-background-color: #BDF36A;
+    -fx-background-radius: 14;
+}
+
+.brand-mark-text {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #9BA9BD;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+
+/* =========================================================
+   03. SIDEBAR NAVIGATION
+   ========================================================= */
+
+.nav-caption {
+    -fx-text-fill: #8290A6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 10;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B8C2D3;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 15;
+    -fx-background-radius: 11;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #263650;
+    -fx-text-fill: white;
+}
+
+.nav-button.active {
+    -fx-background-color: #2B3A58;
+    -fx-text-fill: white;
+    -fx-border-color: #BDF36A;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 10;
+}
+
+
+/* =========================================================
+   04. SIDEBAR FOOTER
+   ========================================================= */
+
+.sidebar-footer {
+    -fx-padding: 18 10 0 10;
+    -fx-border-color: #34425B transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-title {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.footer-description {
+    -fx-text-fill: #A3AEC0;
+    -fx-font-size: 11px;
+}
+
+.footer-version {
+    -fx-text-fill: #75839A;
+    -fx-font-size: 10px;
+}
+
+
+/* =========================================================
+   05. MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    -fx-padding: 38 42 24 42;
+    -fx-background-color: #F4F6FA;
+}
+
+.page-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #7D8798;
+    -fx-font-size: 14px;
+}
+
+.content-footer {
+    -fx-text-fill: #929BAA;
+    -fx-font-size: 11px;
+}
+
+
+/* =========================================================
+   06. SECTION HEADINGS
+   ========================================================= */
+
+.section-caption {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.section-meta {
+    -fx-text-fill: #98A1B0;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.section-description {
+    -fx-text-fill: #8490A1;
+    -fx-font-size: 12px;
+}
+
+
+/* =========================================================
+   07. DASHBOARD REFRESH BUTTON
+   ========================================================= */
+
+.refresh-button {
+    -fx-background-color: #BDF36A;
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 18;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #A9E653;
+}
+
+
+/* =========================================================
+   08. DASHBOARD SUMMARY CARDS
+   ========================================================= */
+
+.metric-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #E8ECF3;
+    -fx-padding: 20;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(20, 35, 60, 0.07),
+            14,
+            0,
+            0,
+            4
+    );
+}
+
+.metric-title {
+    -fx-text-fill: #778398;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.metric-index {
+    -fx-background-color: #F1F4F8;
+    -fx-background-radius: 7;
+    -fx-text-fill: #778398;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 8;
+}
+
+.metric-value {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.metric-description {
+    -fx-text-fill: #8993A2;
+    -fx-font-size: 12px;
+}
+
+
+/* DASHBOARD CARD ACCENTS */
+
+.students-card {
+    -fx-border-color: #DCE7FC;
+}
+
+.students-card .metric-index {
+    -fx-background-color: #EAF1FF;
+    -fx-text-fill: #4677CD;
+}
+
+.batches-card {
+    -fx-border-color: #E4DDFB;
+}
+
+.batches-card .metric-index {
+    -fx-background-color: #F0EBFF;
+    -fx-text-fill: #8265C7;
+}
+
+.open-batches-card {
+    -fx-border-color: #DCEFE5;
+}
+
+.open-batches-card .metric-index {
+    -fx-background-color: #E7F7ED;
+    -fx-text-fill: #3B9A69;
+}
+
+.missing-marks-card {
+    -fx-border-color: #F5E5D7;
+}
+
+.missing-marks-card .metric-index {
+    -fx-background-color: #FFF1E5;
+    -fx-text-fill: #D18A4D;
+}
+
+
+/* =========================================================
+   09. DASHBOARD INFORMATION PANEL
+   ========================================================= */
+
+.info-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 16;
+    -fx-padding: 25;
+}
+
+.info-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.info-description {
+    -fx-text-fill: #8490A1;
+    -fx-font-size: 13px;
+}
+
+
+/* =========================================================
+   10. STUDENT DIRECTORY PANEL
+   ========================================================= */
+
+.directory-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 16;
+    -fx-padding: 24;
+}
+
+.count-label {
+    -fx-background-color: #EEF3FA;
+    -fx-text-fill: #425675;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+
+/* =========================================================
+   11. STUDENT SEARCH FIELD
+   ========================================================= */
+
+.search-field {
+    -fx-background-color: #F7F8FB;
+    -fx-background-radius: 9;
+    -fx-border-color: #E5E9F0;
+    -fx-border-radius: 9;
+    -fx-padding: 11 14;
+    -fx-font-size: 13px;
+}
+
+.search-field:focused {
+    -fx-border-color: #8EBA55;
+    -fx-border-width: 1.5;
+}
+
+
+/* =========================================================
+   12. BUTTON STYLES
+   ========================================================= */
+
+/* Primary button */
+
+.primary-button {
+    -fx-background-color: #BDF36A;
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 12 18;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #A9E653;
+}
+
+
+/* Secondary button */
+
+.secondary-button {
+    -fx-background-color: #17233B;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 11 16;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #2B3A58;
+}
+
+
+/* Outline button */
+
+.outline-button {
+    -fx-background-color: white;
+    -fx-text-fill: #34445F;
+    -fx-border-color: #DCE2EB;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 16;
+    -fx-cursor: hand;
+}
+
+.outline-button:hover {
+    -fx-background-color: #F2F5F9;
+}
+
+
+/* Danger button */
+
+.danger-button {
+    -fx-background-color: #FFF0F0;
+    -fx-text-fill: #D64B4B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 11 16;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #FFE0E0;
+}
+
+
+/* =========================================================
+   13. STUDENT TABLE
+   ========================================================= */
+
+.student-table {
+    -fx-background-color: white;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-table-cell-border-color: #F0F2F6;
+    -fx-font-size: 12px;
+}
+
+
+/* Table header */
+
+.student-table .column-header-background {
+    -fx-background-color: #F5F7FA;
+    -fx-background-radius: 9 9 0 0;
+}
+
+.student-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 43px;
+    -fx-border-color: transparent transparent #E8ECF3 transparent;
+}
+
+.student-table .column-header .label {
+    -fx-text-fill: #58677D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+
+/* Table cells */
+
+.student-table .table-cell {
+    -fx-text-fill: #34445F;
+    -fx-padding: 13 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+
+/* Table rows */
+
+.student-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 43px;
+}
+
+.student-table .table-row-cell:odd {
+    -fx-background-color: #FAFBFD;
+}
+
+
+/* Selected row */
+
+.student-table .table-row-cell:selected {
+    -fx-background-color: #EAF5DD;
+}
+
+.student-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #17233B;
+}
+
+
+/* Table background */
+
+.student-table .virtual-flow {
+    -fx-background-color: white;
+}
+
+
+/* =========================================================
+   14. EMPTY TABLE MESSAGE
+   ========================================================= */
+
+.empty-title {
+    -fx-text-fill: #53627A;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.empty-description {
+    -fx-text-fill: #929DAD;
+    -fx-font-size: 12px;
+}
+
+.selection-label {
+    -fx-text-fill: #7A8799;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+
+/* =========================================================
+   15. STUDENT FORM
+   ========================================================= */
+
+.student-form {
+    -fx-background-color: #F7F8FB;
+}
+
+
+/* Form section */
+
+.form-section {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 14;
+    -fx-padding: 22;
+}
+
+
+/* Form labels */
+
+.field-label {
+    -fx-text-fill: #526179;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+
+/* Text fields, date pickers and combo boxes */
+
+.form-field {
+    -fx-background-color: #F8F9FC;
+    -fx-background-radius: 8;
+    -fx-border-color: #E2E7EF;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12;
+    -fx-font-size: 12px;
+}
+
+.form-field:focused {
+    -fx-border-color: #9BCB5A;
+}
+
+
+/* Text area */
+
+.form-textarea {
+    -fx-background-color: #F8F9FC;
+    -fx-border-color: #E2E7EF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+}
+
+.form-textarea:focused {
+    -fx-border-color: #9BCB5A;
+}
+
+.form-textarea .content {
+    -fx-background-color: #F8F9FC;
+    -fx-background-radius: 8;
+}
+
+
+/* =========================================================
+   16. STUDENT PROFILE
+   ========================================================= */
+
+
+/* Profile identity panel */
+
+.profile-card {
+    -fx-background-color: #17233B;
+    -fx-background-radius: 14;
+    -fx-padding: 23;
+}
+
+.profile-name {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.profile-id {
+    -fx-text-fill: #BDF36A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+
+/* Profile details */
+
+.detail-label {
+    -fx-text-fill: #8490A1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.detail-value {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 13px;
+}
+
+
+/* =========================================================
+   17. GENERAL INTERACTION STATES
+   ========================================================= */
+
+.button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.75;
+}
+
+.combo-box:disabled {
+    -fx-opacity: 0.75;
+}
+
+.date-picker:disabled {
+    -fx-opacity: 0.75;
+}
+
+/* =========================================================
+   END OF GRADELY STYLESHEET
+   ========================================================= */

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane minHeight="650.0" minWidth="1050.0" prefHeight="768.0" prefWidth="1366.0" styleClass="dashboard-root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Dashboard">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox maxWidth="250.0" minWidth="250.0" prefWidth="250.0" styleClass="sidebar">
+
+            <children>
+
+                <!-- BRAND -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <StackPane prefHeight="46.0" prefWidth="46.0" styleClass="brand-mark">
+                            <children>
+                                <Label styleClass="brand-mark-text" text="G" />
+                            </children>
+                        </StackPane>
+
+                        <VBox spacing="2.0">
+                            <children>
+                                <Label styleClass="brand-name" text="Gradely" />
+
+                                <Label styleClass="brand-subtitle" text="STUDENT MANAGEMENT" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- NAVIGATION -->
+                <VBox spacing="12.0">
+                    <children>
+
+                        <Label styleClass="nav-caption" text="MAIN MENU" />
+
+                        <VBox spacing="8.0">
+                            <children>
+
+                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnDashboardOnAction" styleClass="nav-button,active" text="Dashboard" />
+
+                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnStudentManagementOnAction" styleClass="nav-button" text="Student Management" />
+
+                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnBatchManagementOnAction" styleClass="nav-button" text="Batch Management" />
+
+                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnGradeManagementOnAction" styleClass="nav-button" text="Grade Management" />
+
+                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnReportManagementOnAction" styleClass="nav-button" text="Report Management" />
+
+                            </children>
+                        </VBox>
+
+                    </children>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- SIDEBAR FOOTER -->
+                <VBox spacing="5.0" styleClass="sidebar-footer">
+                    <children>
+                        <Label styleClass="footer-title" text="Gradely" />
+
+                        <Label styleClass="footer-description" text="Student Management System" />
+
+                        <Label styleClass="footer-version" text="Version 1.0" />
+                    </children>
+                </VBox>
+
+            </children>
+        </VBox>
+    </left>
+
+    <!-- MAIN DASHBOARD -->
+    <center>
+      <StackPane fx:id="contentArea">
+         <children>
+              <VBox spacing="28.0" styleClass="main-content">
+      
+                  <children>
+      
+                      <!-- PAGE HEADER -->
+                      <HBox alignment="CENTER_LEFT" spacing="20.0">
+                          <children>
+      
+                              <VBox spacing="7.0">
+                                  <children>
+                                      <Label styleClass="page-title" text="Dashboard" />
+      
+                                      <Label styleClass="page-subtitle" text="Welcome to your student management workspace." />
+                                  </children>
+                              </VBox>
+      
+                              <Region HBox.hgrow="ALWAYS" />
+      
+                              <Button mnemonicParsing="false" onAction="#refreshDashboard" styleClass="refresh-button" text="↻  Refresh Data" />
+      
+                          </children>
+                      </HBox>
+      
+                      <!-- SUMMARY SECTION -->
+                      <VBox spacing="16.0">
+                          <children>
+      
+                              <HBox alignment="CENTER_LEFT">
+                                  <children>
+                                      <Label styleClass="section-caption" text="OVERVIEW" />
+      
+                                      <Region HBox.hgrow="ALWAYS" />
+      
+                                      <Label styleClass="section-meta" text="SYSTEM SUMMARY" />
+                                  </children>
+                              </HBox>
+      
+                              <!-- SUMMARY CARDS -->
+                              <GridPane hgap="18.0" vgap="18.0">
+      
+                                  <columnConstraints>
+                                      <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" percentWidth="25.0" />
+      
+                                      <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" percentWidth="25.0" />
+      
+                                      <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" percentWidth="25.0" />
+      
+                                      <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" percentWidth="25.0" />
+                                  </columnConstraints>
+      
+                                  <children>
+      
+                                      <!-- TOTAL STUDENTS -->
+                                      <VBox prefHeight="180.0" spacing="14.0" styleClass="metric-card,students-card" GridPane.columnIndex="0">
+      
+                                          <children>
+                                              <HBox alignment="CENTER_LEFT">
+                                                  <children>
+                                                      <Label styleClass="metric-title" text="TOTAL STUDENTS" />
+      
+                                                      <Region HBox.hgrow="ALWAYS" />
+      
+                                                      <Label styleClass="metric-index" text="01" />
+                                                  </children>
+                                              </HBox>
+      
+                                              <Label fx:id="totalStudentsLabel" styleClass="metric-value" text="--" />
+      
+                                              <Label styleClass="metric-description" text="Total students registered in the system" wrapText="true" />
+                                          </children>
+                                      </VBox>
+      
+                                      <!-- TOTAL BATCHES -->
+                                      <VBox prefHeight="180.0" spacing="14.0" styleClass="metric-card,batches-card" GridPane.columnIndex="1">
+      
+                                          <children>
+                                              <HBox alignment="CENTER_LEFT">
+                                                  <children>
+                                                      <Label styleClass="metric-title" text="TOTAL BATCHES" />
+      
+                                                      <Region HBox.hgrow="ALWAYS" />
+      
+                                                      <Label styleClass="metric-index" text="02" />
+                                                  </children>
+                                              </HBox>
+      
+                                              <Label fx:id="totalBatchesLabel" styleClass="metric-value" text="--" />
+      
+                                              <Label styleClass="metric-description" text="Total batches available in the system" wrapText="true" />
+                                          </children>
+                                      </VBox>
+      
+                                      <!-- OPEN BATCHES -->
+                                      <VBox prefHeight="180.0" spacing="14.0" styleClass="metric-card,open-batches-card" GridPane.columnIndex="2">
+      
+                                          <children>
+                                              <HBox alignment="CENTER_LEFT">
+                                                  <children>
+                                                      <Label styleClass="metric-title" text="OPEN FOR ENROLLMENT" />
+      
+                                                      <Region HBox.hgrow="ALWAYS" />
+      
+                                                      <Label styleClass="metric-index" text="03" />
+                                                  </children>
+                                              </HBox>
+      
+                                              <Label fx:id="openBatchesLabel" styleClass="metric-value" text="--" />
+      
+                                              <Label styleClass="metric-description" text="Batches currently accepting students" wrapText="true" />
+                                          </children>
+                                      </VBox>
+      
+                                      <!-- MISSING MARKS -->
+                                      <VBox prefHeight="180.0" spacing="14.0" styleClass="metric-card,missing-marks-card" GridPane.columnIndex="3">
+      
+                                          <children>
+                                              <HBox alignment="CENTER_LEFT">
+                                                  <children>
+                                                      <Label styleClass="metric-title" text="PENDING MARKS" />
+      
+                                                      <Region HBox.hgrow="ALWAYS" />
+      
+                                                      <Label styleClass="metric-index" text="04" />
+                                                  </children>
+                                              </HBox>
+      
+                                              <Label fx:id="missingMarksLabel" styleClass="metric-value" text="--" />
+      
+                                              <Label styleClass="metric-description" text="Students with missing PRF or DBMS marks" wrapText="true" />
+                                          </children>
+                                      </VBox>
+      
+                                  </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                           </rowConstraints>
+                              </GridPane>
+      
+                          </children>
+                      </VBox>
+      
+                      <!-- INFORMATION PANEL -->
+                      <VBox spacing="10.0" styleClass="info-panel">
+                          <children>
+      
+                              <Label styleClass="info-title" text="Your workspace at a glance" />
+      
+                              <Label styleClass="info-description" text="Manage students, organize batches, record academic grades and generate reports using the navigation menu." wrapText="true" />
+      
+                          </children>
+                      </VBox>
+      
+                      <Region VBox.vgrow="ALWAYS" />
+      
+                      <!-- MAIN FOOTER -->
+                      <HBox alignment="CENTER_LEFT">
+                          <children>
+      
+                              <Label styleClass="content-footer" text="Gradely Student Management System" />
+      
+                              <Region HBox.hgrow="ALWAYS" />
+      
+                              <Label styleClass="content-footer" text="Dashboard" />
+      
+                          </children>
+                      </HBox>
+      
+                  </children>
+              </VBox>
+         </children>
+      </StackPane>
+    </center>
+
+</BorderPane>

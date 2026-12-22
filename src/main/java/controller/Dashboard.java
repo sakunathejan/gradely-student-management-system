@@ -1,5 +1,6 @@
 package controller;
 
+import database.DatabaseConfig;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -63,7 +64,7 @@ public class Dashboard {
 
     @FXML
     void refreshDashboard(ActionEvent event) throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentmanagementsystem", "root", "Saku@2905");
+        Connection connection = DriverManager.getConnection(DatabaseConfig.getUrl(), DatabaseConfig.getUsername(), DatabaseConfig.getPassword());
 
         Statement statement = connection.createStatement();
 

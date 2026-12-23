@@ -83,7 +83,9 @@ public class StudentManagementController {
     }
 
     @FXML
-    void btnAddStudentOnAction(ActionEvent event) throws SQLException {
+    void btnAddStudentOnAction(ActionEvent event) throws SQLException, IOException {
+       openAddStudentForm();
+
 
         String sql = "INSERT INTO students VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         PreparedStatement pstm = conn.prepareStatement(sql);
@@ -210,4 +212,22 @@ public class StudentManagementController {
 
     }
 
+    private void openAddStudentForm() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AddStudent.fxml"));
+
+        Parent root = loader.load();
+
+//        AddStudent addStudentController = loader.getController();
+
+        Stage stageAddStudent = new Stage();
+
+        stageAddStudent.initOwner(btnAddStudent.getScene().getWindow());
+        stageAddStudent.initModality(Modality.APPLICATION_MODAL);
+
+        stageAddStudent.setScene(new Scene(root));
+
+        stageAddStudent.showAndWait();
+
+
+    }
 }

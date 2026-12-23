@@ -1,14 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="controller.AddStudent"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="620.0" prefWidth="680.0" styleClass="popup-root" stylesheets="" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddStudent">
 
+    <children>
+
+        <VBox spacing="22.0" styleClass="popup-card" stylesheets="@../css/AddStudent.css" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="18.0" AnchorPane.rightAnchor="18.0" AnchorPane.topAnchor="18.0">
+
+            <padding>
+                <Insets bottom="25.0" left="30.0" right="30.0" top="28.0" />
+            </padding>
+
+            <children>
+
+                <!-- HEADER -->
+                <VBox spacing="7.0">
+                    <children>
+
+                        <Label styleClass="popup-title" text="Add New Student" />
+
+                        <Label styleClass="popup-description" text="Enter the student's details to register a new student." />
+
+                    </children>
+                </VBox>
+
+                <!-- FORM -->
+                <VBox spacing="17.0" styleClass="form-container">
+
+                    <children>
+
+                        <Label styleClass="section-caption" text="STUDENT INFORMATION" />
+
+                        <GridPane hgap="18.0" vgap="16.0">
+
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                            </columnConstraints>
+
+                            <children>
+
+                                <!-- REGISTRATION NUMBER -->
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Registration Number" />
+
+                                        <TextField fx:id="txtRegistrationNumber" promptText="e.g. PR24110001" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- STUDENT NAME -->
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Student Name" />
+
+                                        <TextField fx:id="txtStudentName" promptText="Enter full name" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- STUDENT NIC -->
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Student NIC" />
+
+                                        <TextField fx:id="txtStudentNIC" promptText="Enter NIC number" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- DATE OF BIRTH -->
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Date of Birth" />
+
+                                        <DatePicker fx:id="dpDOB" maxWidth="Infinity" promptText="Select date of birth" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- EMAIL -->
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Email Address" />
+
+                                        <TextField fx:id="txtEmail" promptText="example@email.com" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- TELEPHONE -->
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Telephone" />
+
+                                        <TextField fx:id="txtTele" promptText="Enter phone number" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- PRF MARKS -->
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="PRF Marks" />
+
+                                        <TextField fx:id="txtPRFMarks" promptText="Enter PRF marks (optional)" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- DBMS MARKS -->
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="DBMS Marks" />
+
+                                        <TextField fx:id="txtDBMSMarks" promptText="Enter DBMS marks (optional)" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <Label styleClass="form-hint" text="Leave marks blank if the student's results are not yet available." wrapText="true" />
+
+                    </children>
+                </VBox>
+
+                <!-- BUTTONS -->
+                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                    <children>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="btnCancel" minWidth="100.0" mnemonicParsing="false" onAction="#btnCancelOnAction" styleClass="outline-button" text="Cancel" />
+
+                        <Button fx:id="btnSaveStudent" minWidth="125.0" mnemonicParsing="false" onAction="#btnSaveStudentOnAction" styleClass="primary-button" text="Save Student" />
+
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+
+    </children>
 </AnchorPane>

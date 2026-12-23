@@ -1,0 +1,87 @@
+
+/* =========================================
+   STUDENT SUCCESS POPUP
+   ========================================= */
+
+.popup-root {
+    -fx-background-color: #F4F6FA;
+}
+
+/* NOTIFICATION CARD */
+
+.notification-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 18;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(23, 35, 59, 0.12),
+            20,
+            0,
+            0,
+            5
+    );
+}
+
+/* SUCCESS ICON */
+
+.success-icon {
+    -fx-background-color: #E8F8ED;
+    -fx-background-radius: 50;
+    -fx-border-color: #C8EED4;
+    -fx-border-radius: 50;
+}
+
+.success-icon-text {
+    -fx-text-fill: #36A467;
+    -fx-font-size: 35px;
+    -fx-font-weight: bold;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.success-description {
+    -fx-text-fill: #8590A1;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 4px;
+}
+
+/* DELETED STUDENT ID */
+
+.success-id-container {
+    -fx-background-color: #EFF8F1;
+    -fx-background-radius: 8;
+    -fx-padding: 11 18;
+    -fx-border-color: #D8EEDF;
+    -fx-border-radius: 8;
+}
+
+.success-id-text {
+    -fx-text-fill: #398658;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* SUCCESS BUTTON */
+
+.success-button {
+    -fx-background-color: #BDF36A;
+    -fx-text-fill: #17233B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+
+.success-button:hover {
+    -fx-background-color: #A9E653;
+}

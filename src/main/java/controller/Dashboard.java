@@ -4,17 +4,18 @@ import database.DatabaseConfig;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.sql.*;
+import java.util.ResourceBundle;
 
-public class Dashboard {
+public class Dashboard implements Initializable {
     @FXML
     private StackPane contentArea;
 
@@ -92,6 +93,15 @@ public class Dashboard {
         if(resultSet.next()){
 
             missingMarksLabel.setText(resultSet.getString(1));
+        }
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        try {
+            refreshDashboard(new ActionEvent());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 }

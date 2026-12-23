@@ -13,4 +13,7 @@ public class StudentModel {
     private String studentNIC;
     private int prfMarks;
     private int dbmsMarks;
+    private String dob;
+    private String email;
+    private String tele;
 }

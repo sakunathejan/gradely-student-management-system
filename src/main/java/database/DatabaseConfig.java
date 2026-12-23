@@ -9,7 +9,7 @@ public class DatabaseConfig{
     private static final Properties properties = new Properties();
 
     static {
-        try(FileInputStream file = new FileInputStream(".env")){
+        try(FileInputStream file = new FileInputStream("src/main/java/.env")){
             properties.load(file);
         }catch(IOException ex){
             throw new RuntimeException("Unable to load .env file");

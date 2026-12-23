@@ -71,6 +71,7 @@
                             </children>
                         </HBox>
 
+
                         <!-- STUDENT TABLE -->
                         <TableView fx:id="tblStudents" prefHeight="420.0" styleClass="student-table" VBox.vgrow="ALWAYS">
 
@@ -86,28 +87,33 @@
 
                             <columns>
 
-                                <TableColumn fx:id="colStudentId" prefWidth="105.0" text="Student ID" />
+                                <TableColumn fx:id="colRegistrationNumber" prefWidth="130.0" text="Registration Number" />
 
-                                <TableColumn fx:id="colStudentName" prefWidth="190.0" text="Student Name" />
+                                <TableColumn fx:id="colStudentName" prefWidth="170.0" text="Student Name" />
 
-                                <TableColumn fx:id="colGender" prefWidth="90.0" text="Gender" />
+                                <TableColumn fx:id="colStudentNIC" prefWidth="115.0" text="Student NIC" />
 
-                                <TableColumn fx:id="colDateOfBirth" prefWidth="115.0" text="Date of Birth" />
+                                <TableColumn fx:id="colPRFMarks" prefWidth="85.0" text="PRF Marks" />
 
-                                <TableColumn fx:id="colPhone" prefWidth="135.0" text="Phone Number" />
+                                <TableColumn fx:id="colDBMSMarks" prefWidth="90.0" text="DBMS Marks" />
 
-                                <TableColumn fx:id="colEmail" prefWidth="210.0" text="Email Address" />
+                                <TableColumn fx:id="colDOB" prefWidth="105.0" text="DOB" />
 
-                                <TableColumn fx:id="colBatch" prefWidth="125.0" text="Batch" />
+                                <TableColumn fx:id="colEmail" prefWidth="200.0" text="Email" />
+
+                                <TableColumn fx:id="colTele" prefWidth="100.0" text="Telephone" />
 
                             </columns>
+
                         </TableView>
+
 
                         <!-- RECORD ACTIONS -->
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <children>
 
                                 <Label styleClass="selection-label" text="Selected student:" />
+                        <Label fx:id="lblSelectedStudent" prefHeight="18.0" prefWidth="251.0" />
 
                                 <Region HBox.hgrow="ALWAYS" />
 

@@ -1,5 +1,6 @@
 package controller;
 
+import database.DBConnection;
 import database.DatabaseConfig;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -75,8 +76,19 @@ public class StudentManagementController {
     @FXML
     private TextField txtSearchStudent;
 
+    // Database Connection
+    Connection conn = DBConnection.getInstance().getConnetion();
+
+    public StudentManagementController() throws SQLException, ClassNotFoundException {
+    }
+
     @FXML
-    void btnAddStudentOnAction(ActionEvent event) {
+    void btnAddStudentOnAction(ActionEvent event) throws SQLException {
+
+        String sql = "INSERT INTO students VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        PreparedStatement pstm = conn.prepareStatement(sql);
+
+//        pstm.setString(1,)
 
     }
 
@@ -95,8 +107,6 @@ public class StudentManagementController {
         }
 
         String deleteSQL = "DELETE FROM student WHERE Registration_Number=?";
-
-        Connection conn = DriverManager.getConnection(DatabaseConfig.getUrl(),DatabaseConfig.getUsername(),DatabaseConfig.getPassword());
 
         PreparedStatement pstm = conn.prepareStatement(deleteSQL);
 
@@ -164,9 +174,8 @@ public class StudentManagementController {
     }
 
     private void loadStudents() throws SQLException {
-        Connection connection = DriverManager.getConnection(DatabaseConfig.getUrl(), DatabaseConfig.getUsername(),DatabaseConfig.getPassword());
 
-        Statement statement = connection.createStatement();
+        Statement statement = conn.createStatement();
 
         ResultSet resultset = statement.executeQuery("SELECT * FROM student");
 
@@ -195,6 +204,10 @@ public class StudentManagementController {
         colTele.setCellValueFactory(new PropertyValueFactory<>("tele"));
 
         tblStudents.setItems(studentList);
+
+        System.out.println(studentList.toArray().length);
+
+
     }
 
 }

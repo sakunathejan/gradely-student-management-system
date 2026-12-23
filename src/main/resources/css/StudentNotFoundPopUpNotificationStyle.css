@@ -1,0 +1,86 @@
+
+/* =========================================
+   STUDENT ID NOT FOUND POPUP
+   ========================================= */
+
+.popup-root {
+    -fx-background-color: #F4F6FA;
+}
+
+/* POPUP CARD */
+
+.notification-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 18;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(23, 35, 59, 0.12),
+            20,
+            0,
+            0,
+            5
+    );
+}
+
+/* WARNING ICON */
+
+.not-found-icon {
+    -fx-background-color: #FFF0F0;
+    -fx-background-radius: 50;
+    -fx-border-color: #FFDADA;
+    -fx-border-radius: 50;
+}
+
+.not-found-icon-text {
+    -fx-text-fill: #DE5555;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+/* NOTIFICATION TEXT */
+
+.notification-title {
+    -fx-text-fill: #17233B;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.notification-description {
+    -fx-text-fill: #8590A1;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 4px;
+}
+
+/* STUDENT ID DISPLAY */
+
+.student-id-container {
+    -fx-background-color: #F4F6FA;
+    -fx-background-radius: 8;
+    -fx-padding: 11 18;
+    -fx-border-color: #E8ECF3;
+    -fx-border-radius: 8;
+}
+
+.student-id-text {
+    -fx-text-fill: #53627A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* BUTTON */
+
+.notification-card .primary-button {
+    -fx-background-color: #BDF36A;
+    -fx-text-fill: #17233B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.notification-card .primary-button:hover {
+    -fx-background-color: #A9E653;
+}

@@ -83,14 +83,9 @@ public class StudentManagementController {
     }
 
     @FXML
-    void btnAddStudentOnAction(ActionEvent event) throws SQLException, IOException {
+    void btnAddStudentOnAction(ActionEvent event) throws IOException, SQLException, ClassNotFoundException {
        openAddStudentForm();
-
-
-        String sql = "INSERT INTO students VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        PreparedStatement pstm = conn.prepareStatement(sql);
-
-//        pstm.setString(1,)
+       loadStudents();
 
     }
 
@@ -101,7 +96,7 @@ public class StudentManagementController {
 
     boolean isSuccess;
     @FXML
-    void btnDeleteStudentOnAction(ActionEvent event) throws SQLException, IOException {
+    void btnDeleteStudentOnAction(ActionEvent event) throws SQLException, IOException, ClassNotFoundException {
         String searchStudentTextStudentID = txtSearchStudent.getText();
 
         if(searchStudentTextStudentID.isEmpty()){
@@ -120,6 +115,7 @@ public class StudentManagementController {
             isSuccess = true;
             showStudentNotFoundPopup(searchStudentTextStudentID);
             loadStudents();
+            txtSearchStudent.clear();
         }else{
             isSuccess=false;
             showStudentNotFoundPopup(searchStudentTextStudentID);
@@ -137,7 +133,7 @@ public class StudentManagementController {
     }
 
     @FXML
-    void btnViewStudentOnAction(ActionEvent event) throws SQLException {
+    void btnViewStudentOnAction(ActionEvent event) throws SQLException, ClassNotFoundException, IOException {
         loadStudents();
     }
 
@@ -175,11 +171,13 @@ public class StudentManagementController {
         popupStage.showAndWait();
     }
 
-    private void loadStudents() throws SQLException {
+    private void loadStudents() throws SQLException, ClassNotFoundException, IOException {
 
         Statement statement = conn.createStatement();
 
-        ResultSet resultset = statement.executeQuery("SELECT * FROM student");
+        ResultSet resultset = statement.executeQuery("SELECT * FROM student " +
+                                                         "ORDER BY CAST(SUBSTRING(Registration_Number,5,3) AS UNSIGNED) ASC," +
+                                                            "CAST(RIGHT(Registration_Number , 3) AS UNSIGNED) ASC");
 
         ObservableList<StudentModel> studentList = FXCollections.observableArrayList();
 
@@ -205,7 +203,10 @@ public class StudentManagementController {
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colTele.setCellValueFactory(new PropertyValueFactory<>("tele"));
 
+
         tblStudents.setItems(studentList);
+
+
 
         System.out.println(studentList.toArray().length);
 
@@ -216,8 +217,6 @@ public class StudentManagementController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AddStudent.fxml"));
 
         Parent root = loader.load();
-
-//        AddStudent addStudentController = loader.getController();
 
         Stage stageAddStudent = new Stage();
 

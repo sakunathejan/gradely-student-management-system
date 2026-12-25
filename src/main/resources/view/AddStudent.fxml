@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -13,7 +14,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="620.0" prefWidth="680.0" styleClass="popup-root" stylesheets="" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddStudent">
+<AnchorPane prefHeight="700.0" prefWidth="680.0" styleClass="popup-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddStudentController">
 
     <children>
 
@@ -28,15 +29,13 @@
                 <!-- HEADER -->
                 <VBox spacing="7.0">
                     <children>
-
                         <Label styleClass="popup-title" text="Add New Student" />
 
                         <Label styleClass="popup-description" text="Enter the student's details to register a new student." />
-
                     </children>
                 </VBox>
 
-                <!-- FORM -->
+                <!-- STUDENT FORM -->
                 <VBox spacing="17.0" styleClass="form-container">
 
                     <children>
@@ -50,21 +49,51 @@
                                 <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
                             </columnConstraints>
 
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+
                             <children>
 
-                                <!-- REGISTRATION NUMBER -->
+                                <!-- BATCH SELECTION -->
                                 <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Select Batch" />
+
+                                        <ComboBox fx:id="cmbBatch" maxWidth="Infinity" promptText="Select an existing batch" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- LECTURE MODE -->
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+
+                                        <Label styleClass="field-label" text="Lecture Mode" />
+
+                                        <ComboBox fx:id="cmbLectureMode" maxWidth="Infinity" promptText="Select lecture mode" styleClass="form-field" />
+
+                                    </children>
+                                </VBox>
+
+                                <!-- REGISTRATION NUMBER -->
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                     <children>
 
                                         <Label styleClass="field-label" text="Registration Number" />
 
-                                        <TextField fx:id="txtRegistrationNumber" promptText="e.g. PR24110001" styleClass="form-field" />
+                                        <TextField fx:id="txtRegistrationNumber" disable="true" editable="false" promptText="e.g. PR24110001" styleClass="form-field" />
 
                                     </children>
                                 </VBox>
 
                                 <!-- STUDENT NAME -->
-                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                     <children>
 
                                         <Label styleClass="field-label" text="Student Name" />
@@ -75,7 +104,7 @@
                                 </VBox>
 
                                 <!-- STUDENT NIC -->
-                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
                                     <children>
 
                                         <Label styleClass="field-label" text="Student NIC" />
@@ -86,7 +115,7 @@
                                 </VBox>
 
                                 <!-- DATE OF BIRTH -->
-                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                     <children>
 
                                         <Label styleClass="field-label" text="Date of Birth" />
@@ -97,7 +126,7 @@
                                 </VBox>
 
                                 <!-- EMAIL -->
-                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
                                     <children>
 
                                         <Label styleClass="field-label" text="Email Address" />
@@ -108,7 +137,7 @@
                                 </VBox>
 
                                 <!-- TELEPHONE -->
-                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                                     <children>
 
                                         <Label styleClass="field-label" text="Telephone" />
@@ -119,7 +148,7 @@
                                 </VBox>
 
                                 <!-- PRF MARKS -->
-                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
                                     <children>
 
                                         <Label styleClass="field-label" text="PRF Marks" />
@@ -130,7 +159,7 @@
                                 </VBox>
 
                                 <!-- DBMS MARKS -->
-                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
                                     <children>
 
                                         <Label styleClass="field-label" text="DBMS Marks" />
@@ -141,12 +170,6 @@
                                 </VBox>
 
                             </children>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
                         </GridPane>
 
                         <Label styleClass="form-hint" text="Leave marks blank if the student's results are not yet available." wrapText="true" />

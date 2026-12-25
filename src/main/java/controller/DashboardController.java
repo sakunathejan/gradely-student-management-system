@@ -15,7 +15,7 @@ import java.net.URL;
 import java.sql.*;
 import java.util.ResourceBundle;
 
-public class Dashboard implements Initializable {
+public class DashboardController implements Initializable {
     @FXML
     private StackPane contentArea;
 
